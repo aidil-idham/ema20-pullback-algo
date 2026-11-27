@@ -1,0 +1,6 @@
+moomoo-api>=10.0
+pandas>=2.0
+numpy>=1.24
+pyyaml>=6.0
+pytest>=8.0
+ruff>=0.5

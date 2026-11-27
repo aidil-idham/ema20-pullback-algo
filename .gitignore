@@ -1,0 +1,27 @@
+# Python build/cache junk
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Virtual environment (each person makes their own)
+.venv/
+venv/
+
+# Secrets - NEVER commit these
+.env
+*.key
+
+# Runtime output
+logs/*
+!logs/.gitkeep
+data/
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,36 @@
+# Project metadata + tool settings, all in one file (modern Python standard)
+
+[build-system]
+requires = ["setuptools>=68"]             # tool used to install the project
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ema20-pullback-algo"              # package name
+version = "0.1.0"                         # current version
+description = "Rules-based 20 EMA pullback swing trading system on the moomoo OpenAPI (paper trading)."
+readme = "README.md"                      # shown on PyPI/GitHub
+requires-python = ">=3.10"                # minimum Python version
+license = "MIT"                           # open-source license (SPDX format)
+dependencies = [                          # packages needed to run
+    "moomoo-api>=10.0",
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.5"]        # extra tools for development: pip install -e ".[dev]"
+
+[tool.setuptools.packages.find]
+where = ["src"]                           # our code lives in src/ ("src layout")
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]                     # where pytest looks for tests
+pythonpath = ["src"]                      # lets tests import ema20_algo without installing
+
+[tool.ruff]
+line-length = 130                         # max characters per line
+target-version = "py310"                  # lint for Python 3.10+
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]       # errors, bugs, import sorting, modern syntax
